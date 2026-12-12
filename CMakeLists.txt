@@ -38,6 +38,9 @@ endif()
 add_library(search_core STATIC
     src/core/config.cpp
     src/core/thread_pool.cpp
+    src/index/document_store.cpp
+    src/index/inverted_index.cpp
+    src/index/tokenizer.cpp
 )
 
 target_include_directories(search_core
@@ -100,4 +103,28 @@ if(BUILD_TESTING)
             GTest::gtest_main
     )
     gtest_discover_tests(test_thread_pool DISCOVERY_MODE PRE_TEST)
+
+    add_executable(test_concurrent_hash_map
+        tests/test_concurrent_hash_map.cpp
+    )
+    target_link_libraries(test_concurrent_hash_map
+        PRIVATE
+            search_core
+            GTest::gtest_main
+    )
+    gtest_discover_tests(test_concurrent_hash_map DISCOVERY_MODE PRE_TEST)
+
+    add_executable(test_inverted_index
+        tests/test_inverted_index.cpp
+    )
+    target_compile_definitions(test_inverted_index
+        PRIVATE
+            SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
+    )
+    target_link_libraries(test_inverted_index
+        PRIVATE
+            search_core
+            GTest::gtest_main
+    )
+    gtest_discover_tests(test_inverted_index DISCOVERY_MODE PRE_TEST)
 endif()

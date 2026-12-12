@@ -368,9 +368,9 @@ services:
 
 ### Phase 3: Власна потокобезпечна хеш-таблиця та паралельний інвертований індекс
 
-- [ ] **Гілка:** `feat/inverted-index`
-- [ ] **Заголовок PR:** `feat(index): implement custom sharded ConcurrentHashMap and parallel InvertedIndex`
-- [ ] **Файли та завдання:**
+- [x] **Гілка:** `feat/inverted-index`
+- [x] **Заголовок PR:** `feat(index): implement custom sharded ConcurrentHashMap and parallel InvertedIndex`
+- [x] **Файли та завдання:**
   - `include/index/concurrent_hash_map.hpp` — шаблонна власна хеш-таблиця `index::ConcurrentHashMap<K, V, NumShards = 64>`:
     - Власна структура вузлів `Node` і бакетів `std::vector<Node*>` у кожному `alignas(64) Shard`.
     - Потокобезпечний `std::shared_mutex` на кожен шард.
@@ -384,12 +384,12 @@ services:
     - Статистика: `document_count()`, `build_time_ms()`, `threads_used()`, `unique_terms()`.
   - `tests/test_concurrent_hash_map.cpp` — unit-тести (insert/update/find/rehash/collisions) + важкий багатопотоковий стрес-тест (8 writer-потоків + 8 reader-потоків одночасно з активним рехешуванням).
   - `tests/test_inverted_index.cpp` — тести токенізатора, ідентичності результатів індексації при `threads=1` і `threads=8`, коректності ранжування BM25, генерації сніпетів, граничних випадків (порожній запит, відсутні слова).
-- [ ] **Заплановані атомарні коміти:**
+- [x] **Заплановані атомарні коміти:**
   1. `feat(index): implement custom sharded ConcurrentHashMap with shared_mutex`
   2. `feat(index): add English tokenizer and DocumentStore`
   3. `feat(index): implement parallel InvertedIndex builder and BM25 search with snippets`
   4. `test(index): add unit and TSan concurrency stress tests for hash map and index`
-- [ ] **Критерії приймання:**
+- [x] **Критерії приймання:**
   ```bash
   cmake --build build -j && ctest --test-dir build --output-on-failure
   # Критична перевірка відсутності data races під ThreadSanitizer
