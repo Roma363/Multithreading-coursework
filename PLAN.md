@@ -554,9 +554,9 @@ services:
 
 ### Phase 8: Генератор великого датасету (1–2 ГБ) та бенчмарки масштабованості
 
-- [ ] **Гілка:** `test/scalability-benchmarks`
-- [ ] **Заголовок PR:** `test(benchmarks): add 1-2GB dataset generator, scaling benchmarks, plots, and RESULTS.md`
-- [ ] **Файли та завдання:**
+- [x] **Гілка:** `test/scalability-benchmarks`
+- [x] **Заголовок PR:** `test(benchmarks): add 1-2GB dataset generator, scaling benchmarks, plots, and RESULTS.md`
+- [x] **Файли та завдання:**
   - `scripts/requirements.txt` — залежності Python (`matplotlib`, `requests`, `websockets`).
   - `scripts/generate_dataset.py` — швидкий багатопроцесний генератор англомовних `.txt` документів (параметри за замовчуванням: `--docs 10000 --target-gb 1.2 --output data/large --seed 42`):
     - Генерує реалістичні багатотематичні тексти (технології, розподілені системи, алгоритми, бази даних, AI, мережі, безпека, OS) із Zipf-подібним розподілом словника, щоб пошук і ранжування були реалістичними.
@@ -571,11 +571,11 @@ services:
     - Зберігає `benchmarks/query_throughput.csv` і будує `benchmarks/query_throughput.png`.
   - `scripts/run_benchmarks.py` — оркестратор, який фіксує параметри заліза (CPU, ядра/потоки, RAM, GPU, ОС, Docker), запускає таблицю тестових пошукових запитів (keyword vs WS expanded) і генерує/оновлює `benchmarks/RESULTS.md` із сирими таблицями, вбудованими `.png` та інженерним аналізом вузьких місць (Закон Амдала, диск vs CPU, конкуренція за шарди, серійна черга Ollama, GPU vs CPU).
   - Виконання реальних бенчмарків у WSL2 / Docker на 1.2+ ГБ (10 000+ документів) і коміт артефактів `benchmarks/*.csv`, `benchmarks/*.png`, `benchmarks/RESULTS.md` (без самого `data/large/`!).
-- [ ] **Заплановані атомарні коміти:**
+- [x] **Заплановані атомарні коміти:**
   1. `feat(scripts): add multiprocessing English 1-2GB dataset generator`
   2. `test(benchmarks): add indexing scaling and query throughput benchmark scripts`
   3. `docs(benchmarks): record 1.2GB scaling results, CSV metrics, PNG plots, and bottleneck analysis`
-- [ ] **Критерії приймання:**
+- [x] **Критерії приймання:**
   ```bash
   # Генерація датасету 1.2+ ГБ, 10 000+ файлів
   python3 scripts/generate_dataset.py --docs 10000 --target-gb 1.2 --output data/large --seed 42
