@@ -44,6 +44,7 @@ add_library(search_core STATIC
     src/llm/ollama_client.cpp
     src/llm/ollama_queue.cpp
     src/server/api_handlers.cpp
+    src/server/http_server.cpp
     src/server/ws_session.cpp
 )
 
