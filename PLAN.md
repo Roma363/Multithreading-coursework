@@ -510,20 +510,20 @@ services:
 
 ### Phase 7: Контейнеризація Docker Compose (CPU за замовчуванням + NVIDIA GPU override)
 
-- [ ] **Гілка:** `feat/docker-compose-gpu`
-- [ ] **Заголовок PR:** `feat(docker): add multi-stage Dockerfile, CPU docker-compose.yml, and NVIDIA GPU override`
-- [ ] **Файли та завдання:**
+- [x] **Гілка:** `feat/docker-compose-gpu`
+- [x] **Заголовок PR:** `feat(docker): add multi-stage Dockerfile, CPU docker-compose.yml, and NVIDIA GPU override`
+- [x] **Файли та завдання:**
   - `.dockerignore` — ігнорування `build/`, `build-tsan/`, `data/large/`, `.git/`, `benchmarks/*.png`.
   - `Dockerfile` — детермінована multi-stage збірка на `ubuntu:24.04`:
     - `builder`: встановлення `build-essential cmake libboost-dev libboost-system-dev nlohmann-json3-dev libcurl4-openssl-dev`, збірка `search_server` та `search` у `Release`.
     - `runtime`: мінімальний образ `ubuntu:24.04` з `libcurl4t64 ca-certificates curl`, копіюванням бінарників та `web/`.
   - `docker-compose.yml` — **строго CPU-only** конфігурація (сервіси `ollama`, `ollama-init`, `search-engine`, мережа `search-net`, volume `ollama_data`, healthchecks).
   - `docker-compose.gpu.yml` — окремий override (не `docker-compose.override.yml`), який додає NVIDIA GPU виключно до `ollama`.
-- [ ] **Заплановані атомарні коміти:**
+- [x] **Заплановані атомарні коміти:**
   1. `build(docker): add multi-stage Dockerfile and .dockerignore`
   2. `feat(docker): add CPU-only docker-compose.yml with Ollama auto-pull init container`
   3. `feat(docker): add separate docker-compose.gpu.yml for NVIDIA GPU passthrough`
-- [ ] **Критерії приймання:**
+- [x] **Критерії приймання:**
   ```bash
   # 1. Перевірка валідності обох конфігурацій Compose
   docker compose config > /dev/null
