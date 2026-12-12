@@ -1,0 +1,12 @@
+Title: Cache Coherence and False Sharing Mitigation
+Category: Multithreading
+Document ID: 04_multithreading_false_sharing_cache_lines
+
+Overview:
+Modern x86 processors transfer memory in 64-byte cache lines using MESI or MOESI coherence protocols. When two threads modify independent variables that happen to reside on the same cache line, the cache line bounces repeatedly between cores, causing severe false sharing. Aligning per-shard structures with alignas(64) isolates hot mutexes and counters onto separate cache lines, dramatically improving multithreaded throughput.
+
+Technical Discussion:
+In modern systems engineering, understanding cache coherence and false sharing mitigation is essential for building reliable, high-throughput software. Engineers evaluating multithreading workloads must balance CPU utilization, memory bandwidth, synchronization overhead, and predictable tail latency. Careful profiling, deterministic testing, and clean C++20 abstractions help teams verify correctness under concurrent stress.
+
+Practical Considerations:
+When deploying production services, teams combine automated unit tests, ThreadSanitizer verification, and reproducible scaling benchmarks to confirm that theoretical designs deliver real-world speedup. Clear observability metrics, graceful error handling, and compact data representations ensure stable operation across both laptop development environments and containerized Linux deployments.

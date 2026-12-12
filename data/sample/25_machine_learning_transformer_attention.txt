@@ -1,0 +1,12 @@
+Title: Transformer Self-Attention and KV Caching
+Category: Machine Learning
+Document ID: 25_machine_learning_transformer_attention
+
+Overview:
+Scaled dot-product self-attention relates every token in a context window to all others in parallel. During autoregressive decoding, caching key and value projection tensors avoids recomputing past tokens and reduces per-token inference latency from quadratic to linear.
+
+Technical Discussion:
+In modern systems engineering, understanding transformer self-attention and kv caching is essential for building reliable, high-throughput software. Engineers evaluating machine learning workloads must balance CPU utilization, memory bandwidth, synchronization overhead, and predictable tail latency. Careful profiling, deterministic testing, and clean C++20 abstractions help teams verify correctness under concurrent stress.
+
+Practical Considerations:
+When deploying production services, teams combine automated unit tests, ThreadSanitizer verification, and reproducible scaling benchmarks to confirm that theoretical designs deliver real-world speedup. Clear observability metrics, graceful error handling, and compact data representations ensure stable operation across both laptop development environments and containerized Linux deployments.

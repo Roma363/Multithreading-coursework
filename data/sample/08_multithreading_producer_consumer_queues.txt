@@ -1,0 +1,12 @@
+Title: Bounded Producer-Consumer Queues and Backpressure
+Category: Multithreading
+Document ID: 08_multithreading_producer_consumer_queues
+
+Overview:
+Bounded FIFO queues decouple fast HTTP request handlers from slower downstream services such as local LLM inference engines. When the queue reaches capacity, backpressure protects system memory from unbounded growth. A dedicated single consumer worker serializes GPU or CPU model invocations while preserving strict FIFO fairness across concurrent clients.
+
+Technical Discussion:
+In modern systems engineering, understanding bounded producer-consumer queues and backpressure is essential for building reliable, high-throughput software. Engineers evaluating multithreading workloads must balance CPU utilization, memory bandwidth, synchronization overhead, and predictable tail latency. Careful profiling, deterministic testing, and clean C++20 abstractions help teams verify correctness under concurrent stress.
+
+Practical Considerations:
+When deploying production services, teams combine automated unit tests, ThreadSanitizer verification, and reproducible scaling benchmarks to confirm that theoretical designs deliver real-world speedup. Clear observability metrics, graceful error handling, and compact data representations ensure stable operation across both laptop development environments and containerized Linux deployments.

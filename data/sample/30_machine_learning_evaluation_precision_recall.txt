@@ -1,0 +1,12 @@
+Title: Information Retrieval Metrics: Precision, Recall, and NDCG
+Category: Machine Learning
+Document ID: 30_machine_learning_evaluation_precision_recall
+
+Overview:
+Search engine quality is measured using Precision@K, Recall@K, Mean Reciprocal Rank, and Normalized Discounted Cumulative Gain. Controlled offline benchmarks verify that query expansion improves recall without degrading top-result relevance.
+
+Technical Discussion:
+In modern systems engineering, understanding information retrieval metrics: precision, recall, and ndcg is essential for building reliable, high-throughput software. Engineers evaluating machine learning workloads must balance CPU utilization, memory bandwidth, synchronization overhead, and predictable tail latency. Careful profiling, deterministic testing, and clean C++20 abstractions help teams verify correctness under concurrent stress.
+
+Practical Considerations:
+When deploying production services, teams combine automated unit tests, ThreadSanitizer verification, and reproducible scaling benchmarks to confirm that theoretical designs deliver real-world speedup. Clear observability metrics, graceful error handling, and compact data representations ensure stable operation across both laptop development environments and containerized Linux deployments.

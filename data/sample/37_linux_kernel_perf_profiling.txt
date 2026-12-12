@@ -1,0 +1,12 @@
+Title: Linux perf and Flame Graphs for Bottleneck Analysis
+Category: Linux Kernel
+Document ID: 37_linux_kernel_perf_profiling
+
+Overview:
+Hardware performance counters exposed by Linux perf sample CPU call stacks with minimal overhead. Flame graphs immediately reveal whether a parallel indexer spends time in file I/O, string tokenization, hash computation, or mutex contention.
+
+Technical Discussion:
+In modern systems engineering, understanding linux perf and flame graphs for bottleneck analysis is essential for building reliable, high-throughput software. Engineers evaluating linux kernel workloads must balance CPU utilization, memory bandwidth, synchronization overhead, and predictable tail latency. Careful profiling, deterministic testing, and clean C++20 abstractions help teams verify correctness under concurrent stress.
+
+Practical Considerations:
+When deploying production services, teams combine automated unit tests, ThreadSanitizer verification, and reproducible scaling benchmarks to confirm that theoretical designs deliver real-world speedup. Clear observability metrics, graceful error handling, and compact data representations ensure stable operation across both laptop development environments and containerized Linux deployments.

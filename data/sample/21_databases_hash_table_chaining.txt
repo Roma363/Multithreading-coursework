@@ -1,0 +1,12 @@
+Title: Sharded Hash Tables with Separate Chaining
+Category: Databases
+Document ID: 21_databases_hash_table_chaining
+
+Overview:
+A custom sharded hash table partitions keys across 64 independent buckets arrays using bitmask indexing. Each shard resolves hash collisions with a singly linked list of nodes and triggers local rehashing whenever its load factor exceeds 0.75, keeping other shards completely unblocked.
+
+Technical Discussion:
+In modern systems engineering, understanding sharded hash tables with separate chaining is essential for building reliable, high-throughput software. Engineers evaluating databases workloads must balance CPU utilization, memory bandwidth, synchronization overhead, and predictable tail latency. Careful profiling, deterministic testing, and clean C++20 abstractions help teams verify correctness under concurrent stress.
+
+Practical Considerations:
+When deploying production services, teams combine automated unit tests, ThreadSanitizer verification, and reproducible scaling benchmarks to confirm that theoretical designs deliver real-world speedup. Clear observability metrics, graceful error handling, and compact data representations ensure stable operation across both laptop development environments and containerized Linux deployments.

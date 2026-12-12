@@ -1,0 +1,12 @@
+Title: POSIX Signals and Graceful Server Shutdown
+Category: Linux Kernel
+Document ID: 35_linux_kernel_signals_graceful_shutdown
+
+Overview:
+Production daemons trap SIGINT and SIGTERM to stop accepting new connections, finish in-flight requests, flush logs, and join worker pools cleanly. Avoiding non-async-signal-safe calls inside signal handlers prevents undefined behavior during shutdown.
+
+Technical Discussion:
+In modern systems engineering, understanding posix signals and graceful server shutdown is essential for building reliable, high-throughput software. Engineers evaluating linux kernel workloads must balance CPU utilization, memory bandwidth, synchronization overhead, and predictable tail latency. Careful profiling, deterministic testing, and clean C++20 abstractions help teams verify correctness under concurrent stress.
+
+Practical Considerations:
+When deploying production services, teams combine automated unit tests, ThreadSanitizer verification, and reproducible scaling benchmarks to confirm that theoretical designs deliver real-world speedup. Clear observability metrics, graceful error handling, and compact data representations ensure stable operation across both laptop development environments and containerized Linux deployments.
