@@ -1,0 +1,12 @@
+Title: Deadlock Detection and Lock Ordering Strategies
+Category: Multithreading
+Document ID: 06_multithreading_deadlock_avoidance
+
+Overview:
+Deadlocks arise from mutual exclusion, hold-and-wait, no preemption, and circular wait. Imposing a strict global lock acquisition order or using std::scoped_lock prevents circular wait altogether. ThreadSanitizer detects lock-order inversions and data races during stress testing before code reaches production.
+
+Technical Discussion:
+In modern systems engineering, understanding deadlock detection and lock ordering strategies is essential for building reliable, high-throughput software. Engineers evaluating multithreading workloads must balance CPU utilization, memory bandwidth, synchronization overhead, and predictable tail latency. Careful profiling, deterministic testing, and clean C++20 abstractions help teams verify correctness under concurrent stress.
+
+Practical Considerations:
+When deploying production services, teams combine automated unit tests, ThreadSanitizer verification, and reproducible scaling benchmarks to confirm that theoretical designs deliver real-world speedup. Clear observability metrics, graceful error handling, and compact data representations ensure stable operation across both laptop development environments and containerized Linux deployments.

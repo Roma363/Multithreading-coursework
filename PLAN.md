@@ -306,9 +306,9 @@ services:
 
 ### Phase 1: Каркас проєкту, CMake, форматування та тестовий датасет
 
-- [ ] **Гілка:** `chore/project-scaffolding`
-- [ ] **Заголовок PR:** `chore: initialize C++20 CMake build system, formatting, and sample dataset`
-- [ ] **Файли та завдання:**
+- [x] **Гілка:** `chore/project-scaffolding`
+- [x] **Заголовок PR:** `chore: initialize C++20 CMake build system, formatting, and sample dataset`
+- [x] **Файли та завдання:**
   - `.gitignore` — виключити `build/`, `build-tsan/`, `data/large/`, `__pycache__/`, `.venv/`, IDE-файли, артефакти збірки.
   - `.clang-format` — єдині правила форматування C++20 (LLVM-based, 4 пробіли, 100 символів на рядок, сортування `#include`).
   - `CMakeLists.txt` — проєкт C++20 (`CMAKE_CXX_STANDARD 20`, `-Wall -Wextra -Wpedantic`), опція `ENABLE_TSAN` (`-fsanitize=thread -fno-omit-frame-pointer -g`), пошук `Threads`, `Boost`, `nlohmann_json`, `CURL`, `GTest`, таргети `search_core` (статична бібліотека), `search_server`, `search` (CLI) та `ctest`.
@@ -316,13 +316,13 @@ services:
   - `src/main.cpp` — мінімальна заглушка запуску (друк конфігурації), щоб каркас компілювався з першої фази.
   - `data/sample/` — 60 змістовних англомовних `.txt` документів (тематика: multithreading, concurrency, distributed systems, databases, machine learning, Linux kernel, networking, compilers; ~150 КБ сумарно).
   - `tests/test_smoke.cpp` — smoke-тест GTest, який перевіряє лінкування `nlohmann/json`, `Boost`, `libcurl` і `Config`.
-- [ ] **Заплановані атомарні коміти:**
+- [x] **Заплановані атомарні коміти:**
   1. `chore: add .gitignore and .clang-format configuration`
   2. `build: configure CMakeLists.txt for C++20, dependencies, and TSan`
   3. `feat(core): add environment-based server configuration loader`
   4. `chore(data): add English sample text dataset for immediate startup`
   5. `test: add initial GTest smoke test for toolchain verification`
-- [ ] **Критерії приймання:**
+- [x] **Критерії приймання:**
   ```bash
   # Перевірка системних пакетів і збірки Release/Debug + TSan
   cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j

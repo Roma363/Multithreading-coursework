@@ -1,0 +1,12 @@
+Title: Linux epoll and Asynchronous Network I/O
+Category: Linux Kernel
+Document ID: 31_linux_kernel_epoll_event_loop
+
+Overview:
+Unlike select and poll, Linux epoll tracks file descriptor readiness in O(1) time inside the kernel using a red-black tree and ready list. High-concurrency servers combine non-blocking sockets or acceptor loops with worker thread pools to handle thousands of simultaneous clients.
+
+Technical Discussion:
+In modern systems engineering, understanding linux epoll and asynchronous network i/o is essential for building reliable, high-throughput software. Engineers evaluating linux kernel workloads must balance CPU utilization, memory bandwidth, synchronization overhead, and predictable tail latency. Careful profiling, deterministic testing, and clean C++20 abstractions help teams verify correctness under concurrent stress.
+
+Practical Considerations:
+When deploying production services, teams combine automated unit tests, ThreadSanitizer verification, and reproducible scaling benchmarks to confirm that theoretical designs deliver real-world speedup. Clear observability metrics, graceful error handling, and compact data representations ensure stable operation across both laptop development environments and containerized Linux deployments.

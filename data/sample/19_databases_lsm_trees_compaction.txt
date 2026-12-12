@@ -1,0 +1,12 @@
+Title: LSM Trees, Memtables, and Leveled Compaction
+Category: Databases
+Document ID: 19_databases_lsm_trees_compaction
+
+Overview:
+Log-Structured Merge trees convert random writes into sequential append-only disk I/O via an in-memory memtable flushed into immutable SSTables. Bloom filters skip SSTables that cannot contain a queried key, while background compaction merges overlapping levels and reclaims space.
+
+Technical Discussion:
+In modern systems engineering, understanding lsm trees, memtables, and leveled compaction is essential for building reliable, high-throughput software. Engineers evaluating databases workloads must balance CPU utilization, memory bandwidth, synchronization overhead, and predictable tail latency. Careful profiling, deterministic testing, and clean C++20 abstractions help teams verify correctness under concurrent stress.
+
+Practical Considerations:
+When deploying production services, teams combine automated unit tests, ThreadSanitizer verification, and reproducible scaling benchmarks to confirm that theoretical designs deliver real-world speedup. Clear observability metrics, graceful error handling, and compact data representations ensure stable operation across both laptop development environments and containerized Linux deployments.
