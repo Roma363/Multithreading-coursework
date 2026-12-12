@@ -1,0 +1,92 @@
+cmake_minimum_required(VERSION 3.20)
+project(MultithreadingSearchEngine VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+option(ENABLE_TSAN "Enable ThreadSanitizer (-fsanitize=thread)" OFF)
+option(BUILD_TESTING "Build unit tests" ON)
+
+find_package(Threads REQUIRED)
+find_package(Boost REQUIRED COMPONENTS system)
+find_package(nlohmann_json REQUIRED)
+find_package(CURL REQUIRED)
+
+# Common compiler flags
+add_library(project_options INTERFACE)
+target_compile_options(project_options INTERFACE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+if(ENABLE_TSAN)
+    message(STATUS "ThreadSanitizer (TSan) enabled")
+    target_compile_options(project_options INTERFACE
+        -fsanitize=thread
+        -fno-omit-frame-pointer
+        -g
+    )
+    target_link_options(project_options INTERFACE
+        -fsanitize=thread
+    )
+endif()
+
+# Core library
+add_library(search_core STATIC
+    src/core/config.cpp
+)
+
+target_include_directories(search_core
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(search_core
+    PUBLIC
+        project_options
+        Threads::Threads
+        Boost::system
+        nlohmann_json::nlohmann_json
+        CURL::libcurl
+)
+
+# Server executable
+add_executable(search_server
+    src/main.cpp
+)
+
+target_link_libraries(search_server
+    PRIVATE
+        search_core
+)
+
+# CLI client executable (added in Phase 6)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cli/main.cpp")
+    add_executable(search
+        src/cli/main.cpp
+    )
+    target_link_libraries(search
+        PRIVATE
+            search_core
+    )
+endif()
+
+# Tests
+if(BUILD_TESTING)
+    enable_testing()
+    find_package(GTest REQUIRED)
+    include(GoogleTest)
+
+    add_executable(test_smoke
+        tests/test_smoke.cpp
+    )
+    target_link_libraries(test_smoke
+        PRIVATE
+            search_core
+            GTest::gtest_main
+    )
+    gtest_discover_tests(test_smoke DISCOVERY_MODE PRE_TEST)
+endif()
