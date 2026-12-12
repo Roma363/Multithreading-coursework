@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multithreaded Search Engine</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Multithreaded Search Engine</h1>
+        <p class="subtitle">C++20 Sharded Inverted Index &middot; Boost.Beast REST &amp; <code>/ws/search</code></p>
+      </div>
+      <div class="status-badges">
+        <span id="health-badge" class="badge badge-muted">Server: checking...</span>
+        <span id="ollama-badge" class="badge badge-muted">Ollama: checking...</span>
+      </div>
+    </header>
+
+    <section class="panel status-panel">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">Documents</span>
+          <strong id="stat-docs">-</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Index Build Time</span>
+          <strong id="stat-time">-</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Threads Used</span>
+          <strong id="stat-threads">-</strong>
+        </div>
+      </div>
+      <form id="reindex-form" class="reindex-form">
+        <label for="threads-input">Reindex threads:</label>
+        <input id="threads-input" type="number" min="1" max="128" value="4">
+        <button type="submit" id="reindex-btn" class="btn btn-secondary">Reindex</button>
+      </form>
+    </section>
+
+    <section class="panel search-panel">
+      <form id="search-form" class="search-form">
+        <input
+          id="query-input"
+          type="text"
+          placeholder="Search documents (e.g., multithreading lock concurrency)..."
+          autocomplete="off"
+          required
+        >
+        <select id="limit-select" title="Result limit">
+          <option value="5">Top 5</option>
+          <option value="10" selected>Top 10</option>
+          <option value="20">Top 20</option>
+        </select>
+        <button type="submit" id="search-btn" class="btn btn-primary">Search</button>
+      </form>
+
+      <div class="mode-bar">
+        <label class="mode-option">
+          <input type="radio" name="search-mode" value="ws" checked>
+          <span>WebSocket + LLM Expansion (<code>/ws/search</code>)</span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="search-mode" value="keyword">
+          <span>REST Keyword Search (<code>/api/search</code>)</span>
+        </label>
+      </div>
+    </section>
+
+    <section id="pipeline-panel" class="panel pipeline-panel hidden">
+      <div class="pipeline-header">
+        <h2>Pipeline Stages</h2>
+        <span id="pipeline-timing" class="muted"></span>
+      </div>
+      <div class="stages">
+        <div id="stage-expansion" class="stage-card" data-state="idle">
+          <div class="stage-title">
+            <span class="stage-dot"></span>
+            <strong>1. Query Expansion</strong>
+          </div>
+          <div id="expanded-terms" class="terms-list"></div>
+        </div>
+        <div id="stage-search" class="stage-card" data-state="idle">
+          <div class="stage-title">
+            <span class="stage-dot"></span>
+            <strong>2. Keyword Search</strong>
+          </div>
+          <p id="stage-search-meta" class="stage-meta">Waiting...</p>
+        </div>
+        <div id="stage-done" class="stage-card" data-state="idle">
+          <div class="stage-title">
+            <span class="stage-dot"></span>
+            <strong>3. Done</strong>
+          </div>
+          <p id="stage-done-meta" class="stage-meta">Waiting...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div id="results-summary" class="results-summary"></div>
+      <div id="results-list" class="results-list"></div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

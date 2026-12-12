@@ -474,9 +474,9 @@ services:
 
 ### Phase 6: CLI-клієнт (`./search`) та мінімальний Web UI
 
-- [ ] **Гілка:** `feat/clients-cli-web`
-- [ ] **Заголовок PR:** `feat(clients): add C++ CLI client (./search) and live WebSocket Web UI`
-- [ ] **Файли та завдання:**
+- [x] **Гілка:** `feat/clients-cli-web`
+- [x] **Заголовок PR:** `feat(clients): add C++ CLI client (./search) and live WebSocket Web UI`
+- [x] **Файли та завдання:**
   - `src/cli/main.cpp` — C++ CLI-клієнт (таргет `search`, із опцією встановлення/копіювання в корінь або запуску як `./build/search` та `./search`):
     - Підтримує базовий формат `./search "запит"`.
     - Додаткові прапорці: `--url http://localhost:8080`, `--mode keyword|ws`, `--limit 10`, `--json`, `--help`.
@@ -487,10 +487,10 @@ services:
     - Візуалізація 3 етапів WS-пайплайну в реальному часі (індикатори стану етапів, бейджі `expanded_terms`, час пошуку `time_ms`).
     - Картки результатів (`doc_id`, `score` із прогрес-баром, підсвічений `snippet`).
     - Компактна панель статусу (`GET /api/health` із індикатором Ollama, `GET /api/stats` та форма швидкої переіндексації `POST /api/index` із вибором `threads`).
-- [ ] **Заплановані атомарні коміти:**
+- [x] **Заплановані атомарні коміти:**
   1. `feat(cli): implement ./search CLI client with REST and WebSocket streaming modes`
   2. `feat(web): build minimal Web UI with real-time WebSocket pipeline visualization`
-- [ ] **Критерії приймання:**
+- [x] **Критерії приймання:**
   ```bash
   cmake --build build -j
   # Перевірка CLI у REST та WS режимах проти запущеного сервера
