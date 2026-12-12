@@ -129,4 +129,14 @@ if(BUILD_TESTING)
             GTest::gtest_main
     )
     gtest_discover_tests(test_inverted_index DISCOVERY_MODE PRE_TEST)
+
+    add_executable(test_ollama_queue
+        tests/test_ollama_queue.cpp
+    )
+    target_link_libraries(test_ollama_queue
+        PRIVATE
+            search_core
+            GTest::gtest_main
+    )
+    gtest_discover_tests(test_ollama_queue DISCOVERY_MODE PRE_TEST)
 endif()
