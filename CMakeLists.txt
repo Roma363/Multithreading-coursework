@@ -41,6 +41,7 @@ add_library(search_core STATIC
     src/index/document_store.cpp
     src/index/inverted_index.cpp
     src/index/tokenizer.cpp
+    src/llm/ollama_client.cpp
 )
 
 target_include_directories(search_core
