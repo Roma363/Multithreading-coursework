@@ -430,9 +430,9 @@ services:
 
 ### Phase 5: HTTP REST API та WebSocket-сервер стрімінгу пайплайну
 
-- [ ] **Гілка:** `feat/http-ws-server`
-- [ ] **Заголовок PR:** `feat(server): implement Boost.Beast REST API and WebSocket streaming server`
-- [ ] **Файли та завдання:**
+- [x] **Гілка:** `feat/http-ws-server`
+- [x] **Заголовок PR:** `feat(server): implement Boost.Beast REST API and WebSocket streaming server`
+- [x] **Файли та завдання:**
   - `include/server/api_handlers.hpp`, `src/server/api_handlers.cpp` — реалізація точного JSON-контракту:
     - `GET /api/health` → HTTP 200 `{ "status": "ok", "ollama": true | false }`
     - `POST /api/index` → запит `{ "threads": 4 }`, валідація (`1..128`), паралельна побудова нового індексу + атомарна підміна snapshot → HTTP 200 `{ "status": "ok", "documents_indexed": ..., "time_ms": ... }`
@@ -448,13 +448,13 @@ services:
   - `include/server/http_server.hpp`, `src/server/http_server.cpp` — TCP-акцептор Boost.Asio/Beast, який передає кожне з'єднання у наш власний `Request ThreadPool` (а WS-апгрейд — у виділений `WS ThreadPool`), коректна обробка `SIGINT`/`SIGTERM`.
   - `src/main.cpp` — повний запуск сервера: ініціалізація `OllamaClient`, `OllamaQueue`, початкова індексація `DATA_DIR`, запуск `HttpServer`.
   - `tests/test_api_integration.py` — інтеграційний скрипт перевірки всіх 4 REST-ендпоінтів, кодів помилок (400/404), точності JSON-схем, порядку 3 етапів `WS /ws/search` та паралельних клієнтських запитів.
-- [ ] **Заплановані атомарні коміти:**
+- [x] **Заплановані атомарні коміти:**
   1. `feat(server): implement REST API handlers matching exact JSON contract`
   2. `feat(server): implement WebSocket /ws/search 3-stage streaming session`
   3. `feat(server): implement Boost.Beast HTTP/WS server backed by custom ThreadPool`
   4. `feat(app): wire search_server entrypoint with startup indexing and graceful shutdown`
   5. `test(server): add end-to-end REST and WebSocket integration test suite`
-- [ ] **Критерії приймання:**
+- [x] **Критерії приймання:**
   ```bash
   cmake --build build -j && ctest --test-dir build --output-on-failure
   cmake --build build-tsan -j && ctest --test-dir build-tsan --output-on-failure
