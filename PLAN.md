@@ -401,9 +401,9 @@ services:
 
 ### Phase 4: Інтеграція з Ollama та синхронізована черга запитів (`OllamaQueue`)
 
-- [ ] **Гілка:** `feat/ollama-queue`
-- [ ] **Заголовок PR:** `feat(llm): add OllamaClient and synchronized serial OllamaQueue`
-- [ ] **Файли та завдання:**
+- [x] **Гілка:** `feat/ollama-queue`
+- [x] **Заголовок PR:** `feat(llm): add OllamaClient and synchronized serial OllamaQueue`
+- [x] **Файли та завдання:**
   - `include/llm/llm_provider.hpp` — абстрактний інтерфейс `ILlmProvider` (`check_health()`, `expand_query(original_query)`), структура `ExpansionResult { std::string original; std::vector<std::string> expanded_terms; bool used_llm; }`.
   - `include/llm/ollama_client.hpp`, `src/llm/ollama_client.cpp` — реалізація через `libcurl`:
     - `check_health()`: `GET <OLLAMA_URL>/api/tags` із коротким таймаутом (1.5 с) → `true | false`.
@@ -415,11 +415,11 @@ services:
   - `tests/test_ollama_queue.cpp` — unit-тести з `MockLlmProvider`:
     - 32 паралельних клієнтських потоки шлють запити одночасно; `std::atomic<int> in_flight` доводить, що `max_in_flight == 1` протягом усього тесту.
     - Перевірка порядку FIFO, обробки винятків/fallback та коректної зупинки.
-- [ ] **Заплановані атомарні коміти:**
+- [x] **Заплановані атомарні коміти:**
   1. `feat(llm): define ILlmProvider interface and implement libcurl OllamaClient`
   2. `feat(llm): implement thread-safe FIFO OllamaQueue with single consumer thread`
   3. `test(llm): add concurrency and serialization tests for OllamaQueue`
-- [ ] **Критерії приймання:**
+- [x] **Критерії приймання:**
   ```bash
   cmake --build build -j && ctest --test-dir build --output-on-failure
   cmake --build build-tsan -j && ctest --test-dir build-tsan --output-on-failure
