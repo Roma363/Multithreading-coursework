@@ -43,6 +43,9 @@ add_library(search_core STATIC
     src/index/tokenizer.cpp
     src/llm/ollama_client.cpp
     src/llm/ollama_queue.cpp
+    src/server/api_handlers.cpp
+    src/server/http_server.cpp
+    src/server/ws_session.cpp
 )
 
 target_include_directories(search_core
