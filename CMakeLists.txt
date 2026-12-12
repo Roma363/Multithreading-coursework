@@ -81,6 +81,14 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cli/main.cpp")
         PRIVATE
             search_core
     )
+    if(NOT ENABLE_TSAN)
+        add_custom_command(TARGET search POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:search>
+                ${CMAKE_CURRENT_SOURCE_DIR}/search
+            COMMENT "Copying search CLI binary to repository root"
+        )
+    endif()
 endif()
 
 # Tests
