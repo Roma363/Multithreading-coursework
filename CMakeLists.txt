@@ -37,6 +37,7 @@ endif()
 # Core library
 add_library(search_core STATIC
     src/core/config.cpp
+    src/core/thread_pool.cpp
 )
 
 target_include_directories(search_core
@@ -89,4 +90,14 @@ if(BUILD_TESTING)
             GTest::gtest_main
     )
     gtest_discover_tests(test_smoke DISCOVERY_MODE PRE_TEST)
+
+    add_executable(test_thread_pool
+        tests/test_thread_pool.cpp
+    )
+    target_link_libraries(test_thread_pool
+        PRIVATE
+            search_core
+            GTest::gtest_main
+    )
+    gtest_discover_tests(test_thread_pool DISCOVERY_MODE PRE_TEST)
 endif()

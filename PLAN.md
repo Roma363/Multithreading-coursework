@@ -339,9 +339,9 @@ services:
 
 ### Phase 2: Власний Thread Pool (`std::thread`, `std::mutex`, `std::condition_variable`)
 
-- [ ] **Гілка:** `feat/thread-pool`
-- [ ] **Заголовок PR:** `feat(core): implement custom ThreadPool with futures and TSan tests`
-- [ ] **Файли та завдання:**
+- [x] **Гілка:** `feat/thread-pool`
+- [x] **Заголовок PR:** `feat(core): implement custom ThreadPool with futures and TSan tests`
+- [x] **Файли та завдання:**
   - `include/core/thread_pool.hpp`, `src/core/thread_pool.cpp` — власна реалізація `core::ThreadPool`:
     - `std::vector<std::thread> workers_`, `std::queue<std::function<void()>> tasks_`, `std::mutex queue_mutex_`, `std::condition_variable cv_`, `std::condition_variable idle_cv_`.
     - Метод `submit(F&&, Args&&...) -> std::future<std::invoke_result_t<F, Args...>>` із прокиданням винятків через `std::packaged_task`.
@@ -354,10 +354,10 @@ services:
     - Перевірка `wait_all()` та коректного деструктора при непорожній черзі.
     - Перевірка реального паралелізму (`threads=4` виконує 4 задачі паралельно, а не послідовно).
     - Конкурентний `submit()` із кількох потоків одночасно.
-- [ ] **Заплановані атомарні коміти:**
+- [x] **Заплановані атомарні коміти:**
   1. `feat(core): implement custom ThreadPool using std::thread and condition_variable`
   2. `test(core): add unit and multithreaded stress tests for ThreadPool`
-- [ ] **Критерії приймання:**
+- [x] **Критерії приймання:**
   ```bash
   cmake --build build -j && ctest --test-dir build -R ThreadPool --output-on-failure
   cmake --build build-tsan -j && ctest --test-dir build-tsan -R ThreadPool --output-on-failure
