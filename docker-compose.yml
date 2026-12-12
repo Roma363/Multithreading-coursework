@@ -1,0 +1,69 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: search-ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - search-net
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: search-ollama-init
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:0.5b}
+    entrypoint: ["/bin/sh", "-c", "ollama pull \"$$OLLAMA_MODEL\""]
+    networks:
+      - search-net
+    restart: "no"
+
+  search-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: search-engine
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      - PORT=8080
+      - DATA_DIR=${DATA_DIR:-/app/data/sample}
+      - WEB_DIR=/app/web
+      - INDEX_THREADS=${INDEX_THREADS:-4}
+      - SERVER_THREADS=${SERVER_THREADS:-16}
+      - OLLAMA_URL=http://ollama:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:0.5b}
+      - OLLAMA_TIMEOUT_MS=${OLLAMA_TIMEOUT_MS:-15000}
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+    networks:
+      - search-net
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+    restart: unless-stopped
+
+networks:
+  search-net:
+    driver: bridge
+
+volumes:
+  ollama_data:
