@@ -595,9 +595,9 @@ services:
 
 ### Phase 9: Вичерпна документація (`README.md`) та фінальний аудит
 
-- [ ] **Гілка:** `docs/readme-and-audit`
-- [ ] **Заголовок PR:** `docs: write comprehensive README with full API/WS spec and complete final audit`
-- [ ] **Файли та завдання:**
+- [x] **Гілка:** `docs/readme-and-audit`
+- [x] **Заголовок PR:** `docs: write comprehensive README with full API/WS spec and complete final audit`
+- [x] **Файли та завдання:**
   - `README.md` — повна технічна документація репозиторію:
     - Огляд архітектури та власних паралельних компонентів (`ThreadPool`, `ConcurrentHashMap`, `OllamaQueue`).
     - **Повна специфікація REST API та WebSocket** (усі маршрути, методи, заголовки, типи полів запитів/відповідей, приклади `curl` і JSON — 100% синхронізована з кодом).
@@ -610,10 +610,10 @@ services:
     - Інструкції відтворення бенчмарків і зведення результатів із посиланням на `benchmarks/RESULTS.md` та графіки.
   - Оновлення чекбоксів у `PLAN.md` (позначити всі виконані фази).
   - Фінальний аудит: перевірка форматування, усіх тестів (Release + TSan), чистого CPU і GPU запуску Docker, відсутності зайвих/великих файлів у Git.
-- [ ] **Заплановані атомарні коміти:**
+- [x] **Заплановані атомарні коміти:**
   1. `docs: add comprehensive README with complete REST/WS API spec and usage guide`
   2. `chore: mark completed phases in PLAN.md after final verification`
-- [ ] **Критерії приймання:**
+- [x] **Критерії приймання:**
   ```bash
   # 1. Форматування всього C++ коду
   find include src tests -name '*.hpp' -o -name '*.cpp' | xargs clang-format --dry-run --Werror
